@@ -15,3 +15,4 @@ class DepartmentOut(BaseModel):
     description: str
     contact_email: EmailStr
     
+    

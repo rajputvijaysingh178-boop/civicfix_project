@@ -5,9 +5,9 @@ from typing import Literal
 from schemas.media import MediaOut
 
 class ComplaintCreate(BaseModel):
-    title:str =  Field(min_length=5, max_length=100)
-    description:str = Field(min_length=5, max_length=100)
-    category_id: int | None = Field(default=None, gt=0)
+    title: str = Field(min_length=5, max_length=100)
+    description: str = Field(min_length=5, max_length=5000)
+    category_id: int = Field(gt=0)
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
     address_text: str | None = Field(default=None, max_length=500)
@@ -75,16 +75,20 @@ class ComplaintFilter(BaseModel):
     page_size: int = Field(default=20, ge=1, le=100)
     
 class StatusUpdate(BaseModel):
-    new_status: Literal[
-        "submitted",
-        "assigned",
-        "in_progress",
-        "resolved",
-        "verified",
-        "reopened",
-        "duplicate",
-    ]
+    new_status: Literal["in_progress"]
     note: str | None = Field(default=None, max_length=1000)
+
+
+class StatusHistoryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    complaint_id: int
+    old_status: str | None = None
+    new_status: str
+    changed_by: UUID | None = None
+    note: str | None = None
+    created_at: datetime
     
 class AssignRequest(BaseModel):
     officer_id: UUID

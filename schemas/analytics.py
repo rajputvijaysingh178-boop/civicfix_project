@@ -16,3 +16,10 @@ class SummaryOut(BaseModel):
     totals_by_category: dict[str, int]
     avg_resolution_time_hours: float | None
     per_department_counts: dict[str, int]
+
+
+class DepartmentPerformanceOut(BaseModel):
+    department_id: int
+    department_name: str
+    resolved_complaint_count: int
+    avg_resolution_time_hours: float | None

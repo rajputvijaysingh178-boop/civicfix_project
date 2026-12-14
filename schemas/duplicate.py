@@ -8,7 +8,7 @@ class DuplicateCheckRequest(BaseModel):
     description: str = Field(min_length=10, max_length=5000)
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
-    category_id: int | None = Field(default=None, gt=0)
+    category_id: int = Field(gt=0)
 
 
 class DuplicateCandidate(BaseModel):

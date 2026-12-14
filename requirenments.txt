@@ -16,3 +16,6 @@ slowapi
 geoalchemy2
 email-validator
 supabase
+httpx
+sentence-transformers
+redis>=5,<7
