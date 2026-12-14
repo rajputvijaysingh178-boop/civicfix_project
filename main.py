@@ -5,14 +5,15 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text
+
+from routers.admin import router as admin_router
+from routers.analytics import router as analytics_router
 from routers.auth import router as auth_router
+from routers.authority import router as authority_router
 from routers.category import router as category_router
 from routers.complaint import router as complaint_router
-from routers.authority import router as authority_router
-from routers.analytics import router as analytics_router
-from routers.notification_service import router as notification_router
-from routers.admin import router as admin_router
 from routers.complaint_assistant import router as complaint_assistant_router
+from routers.notification_service import router as notification_router
 
 load_dotenv(Path(__file__).parent / ".env")
 
@@ -38,11 +39,13 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://civicfix-project-taupe.vercel.app",
     ],
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
     allow_credentials=False,
 )
+
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(category_router, prefix="/api/v1")
 app.include_router(complaint_router, prefix="/api/v1")
